@@ -9,6 +9,7 @@ public class CompanyDto {
     private Long id;
     private String name;
     private String logoUrl;
+    private String websiteUrl;
     private String industry;
     private String location;
     private String employeeCount;

@@ -70,6 +70,7 @@ import com.example.jobportal.repository.SavedJobRepository;
 import com.example.jobportal.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
@@ -210,6 +211,7 @@ public class UserService {
     }
 
     // ✅ Unsave a job
+    @Transactional
     public void unsaveJob(Long userId, Long jobId) {
         User user = getUserById(userId);
         Job job = jobRepository.findById(jobId)
@@ -218,6 +220,7 @@ public class UserService {
     }
 
     // ✅ Toggle save/unsave a job — returns true if saved, false if unsaved
+    @Transactional
     public boolean toggleSaveJob(Long userId, Long jobId) {
         User user = getUserById(userId);
         Job job = jobRepository.findById(jobId)

@@ -43,12 +43,19 @@ public class Company {
     @Column(nullable = false)
     private String name;
 
+    @Column(columnDefinition = "TEXT")
     private String logoUrl;
 
+    @Column(length = 1000)
+    private String websiteUrl;
+
+    @Column(length = 500)
     private String industry;
 
+    @Column(length = 500)
     private String location;
 
+    @Column(length = 500)
     private String employeeCount; // e.g. "1000-5000"
 
     @Column(columnDefinition = "TEXT")

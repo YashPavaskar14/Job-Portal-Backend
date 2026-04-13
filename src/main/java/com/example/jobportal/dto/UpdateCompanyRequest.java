@@ -10,5 +10,6 @@ public class UpdateCompanyRequest {
     private String employeeCount;
     private String industry;
     private String logoUrl;
+    private String websiteUrl;
     private List<String> benefits;
 }

@@ -95,6 +95,7 @@ public class CompanyService {
                 .id(c.getId())
                 .name(c.getName())
                 .logoUrl(c.getLogoUrl())
+                .websiteUrl(c.getWebsiteUrl())
                 .industry(c.getIndustry())
                 .location(c.getLocation())
                 .employeeCount(c.getEmployeeCount())
@@ -115,7 +116,8 @@ public class CompanyService {
         if (req.getLocation() != null) company.setLocation(req.getLocation());
         if (req.getEmployeeCount() != null) company.setEmployeeCount(req.getEmployeeCount());
         if (req.getIndustry() != null) company.setIndustry(req.getIndustry());
-        if (req.getLogoUrl() != null) company.setLogoUrl(req.getLogoUrl());
+        company.setLogoUrl(req.getLogoUrl());
+        company.setWebsiteUrl(req.getWebsiteUrl()); // always update (null clears the website)
         if (req.getBenefits() != null) company.setBenefits(req.getBenefits());
 
         companyRepository.save(company);

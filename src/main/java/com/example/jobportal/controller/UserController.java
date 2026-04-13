@@ -114,6 +114,33 @@ public class UserController {
         }
     }
 
+    /**
+     * GET /api/users/me/saved-jobs — Get full saved job details for current user
+     */
+    @GetMapping("/me/saved-jobs")
+    public ResponseEntity<?> getMySavedJobs(
+            @RequestHeader("Authorization") String authHeader
+    ) {
+        try {
+            String token = authHeader.replace("Bearer ", "");
+            String email = jwtUtil.extractEmail(token);
+            User user = userRepository.findByEmail(email)
+                    .orElseThrow(() -> new RuntimeException("User not found"));
+
+            List<SavedJob> savedJobs = userService.getSavedJobs(user.getId());
+            // Extract the Job objects from SavedJob entities
+            List<com.example.jobportal.model.Job> jobs = savedJobs.stream()
+                    .map(SavedJob::getJob)
+                    .toList();
+            return ResponseEntity.ok(jobs);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(Map.of(
+                    "error", "Failed to get saved jobs",
+                    "message", e.getMessage()
+            ));
+        }
+    }
+
     @GetMapping("/{userId}/dashboard")
     public String dashboard(@PathVariable Long userId) {
         return "Dashboard loaded for user ID: " + userId;
